@@ -38,14 +38,6 @@ export async function loadPhoto(file: File): Promise<LoadedPhoto> {
   return fromSource(bitmap, w, h);
 }
 
-/** Restores a photo saved in session storage. */
-export async function loadPhotoFromDataUrl(dataUrl: string): Promise<LoadedPhoto> {
-  const img = new Image();
-  img.src = dataUrl;
-  await img.decode();
-  return fromSource(img, img.naturalWidth, img.naturalHeight);
-}
-
 function fromSource(src: CanvasImageSource, w: number, h: number): LoadedPhoto {
   const scale = Math.min(1, MAX_EDGE / Math.max(w, h));
   const canvas = document.createElement('canvas');

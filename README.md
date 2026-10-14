@@ -42,5 +42,4 @@ The About copy is a draft — review it before launch.
 - `src/template.ts` — one `drawTemplate()` renders the live preview *and* the export.
 - `src/photo.ts` — validation (type, 20 MB limit), EXIF-aware decode, downscale, low-res warning.
 - `src/components/TemplateCanvas.tsx` — the crop tool: drag, pinch, scroll-zoom, arrow keys.
-- `src/session.ts` — restores an in-progress edit after a refresh (sessionStorage, this tab only).
 - `src/analytics.ts` — funnel events pushed to `window.dataLayer` (GA4/GTM-ready).

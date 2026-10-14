@@ -3,8 +3,7 @@ import { TemplateCanvas } from '../components/TemplateCanvas';
 import { IconAlert, IconDownload, IconImage, IconLink, IconMove, IconReset, IconShare } from '../components/Icons';
 import { track } from '../analytics';
 import { EVENT } from '../event';
-import { loadPhoto, loadPhotoFromDataUrl, MAX_FILE_MB, PhotoError, type LoadedPhoto } from '../photo';
-import { clearSession, readSession, saveSession, updateSession } from '../session';
+import { loadPhoto, MAX_FILE_MB, PhotoError, type LoadedPhoto } from '../photo';
 import {
   clampTransform,
   DEFAULT_TRANSFORM,
@@ -53,28 +52,6 @@ export function Generator({ ended, toast }: Props) {
   const nameInput = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  // Restore an in-progress edit after a refresh.
-  useEffect(() => {
-    const saved = readSession();
-    if (!saved || ended) return;
-    setName(saved.name ?? '');
-    loadPhotoFromDataUrl(saved.photo)
-      .then((p) => {
-        setPhoto(p);
-        setTransform(saved.transform);
-        setFileName('Your photo');
-      })
-      .catch(clearSession);
-  }, [ended]);
-
-  // Keep the restore point in sync (debounced).
-  const syncTimer = useRef<number>();
-  useEffect(() => {
-    if (!photo) return;
-    window.clearTimeout(syncTimer.current);
-    syncTimer.current = window.setTimeout(() => updateSession({ transform, name }), 300);
-  }, [photo, transform, name]);
-
   // Any edit makes a previous export stale.
   useEffect(() => {
     setResult((prev) => {
@@ -97,7 +74,6 @@ export function Generator({ ended, toast }: Props) {
       setLowResDismissed(false);
       setPhotoMissing(false);
       setTouched(false);
-      saveSession(p.source, DEFAULT_TRANSFORM, name);
       track('upload_success', { w: p.width, h: p.height, lowRes: p.lowRes });
     } catch (err) {
       setUploadError(err instanceof PhotoError ? err.message : 'Something went wrong opening that photo. Please try another.');
@@ -108,7 +84,6 @@ export function Generator({ ended, toast }: Props) {
   };
 
   const removePhoto = () => {
-    clearSession();
     setPhoto(null);
     setFileName('');
     setTransform(DEFAULT_TRANSFORM);
