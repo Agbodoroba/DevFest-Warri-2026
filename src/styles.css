@@ -250,54 +250,62 @@ h3 {
   text-wrap: balance;
 }
 
-/* Figma group 30:269 is 785 × 490; 1em = 1 Figma px, scaled to the viewport. */
+/*
+ * Figma group 30:269 is 785 × 490. `--u` is one Figma px, derived from the
+ * container's width (cqw) rather than a tiny font-size, so in-app browsers that
+ * enforce a minimum font size (WhatsApp, Instagram, Android WebView) can't
+ * inflate the artwork.
+ */
 .strips {
-  --s: min(1px, calc((100vw - 2 * var(--gutter)) / 785));
-  font-size: var(--s);
-  position: relative;
-  width: 785em;
-  height: 490em;
+  width: min(785px, 100%);
   margin-top: 28px;
+  container-type: inline-size;
+}
+.strips-stage {
+  --u: calc(100cqw / 785);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 785 / 490;
 }
 .strip {
   position: absolute;
-  top: 23em;
-  width: 214em;
-  height: 467em;
-  border: 6em solid #fff;
-  border-radius: 90em;
+  top: calc(23 * var(--u));
+  width: calc(214 * var(--u));
+  height: calc(467 * var(--u));
+  border: calc(6 * var(--u)) solid #fff;
+  border-radius: calc(90 * var(--u));
   overflow: hidden;
   background-color: #d9d9d9;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.6em, transparent 1.8em);
-  background-size: 16em 16em;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) calc(1.6 * var(--u)), transparent calc(1.8 * var(--u)));
+  background-size: calc(16 * var(--u)) calc(16 * var(--u));
   display: grid;
   place-items: center;
 }
 .strip-1 {
-  left: 69.89em;
+  left: calc(69.89 * var(--u));
   background-color: var(--g-red);
 }
 .strip-2 {
-  left: 307.89em;
+  left: calc(307.89 * var(--u));
   background-color: var(--g-blue);
 }
 .strip-3 {
-  left: 545.89em;
+  left: calc(545.89 * var(--u));
   background-color: var(--g-green);
 }
 .strip-glyph {
   font-family: var(--mono);
   font-weight: 700;
-  font-size: 84em;
+  font-size: calc(84 * var(--u));
   line-height: 1;
   color: #fff;
   letter-spacing: -0.04em;
   text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.18);
 }
 .strip-icon {
-  width: 128em;
-  height: 128em;
-  filter: drop-shadow(0 5em 0 rgba(0, 0, 0, 0.18));
+  width: calc(128 * var(--u));
+  height: calc(128 * var(--u));
+  filter: drop-shadow(0 calc(5 * var(--u)) 0 rgba(0, 0, 0, 0.18));
 }
 
 .chip {
@@ -305,7 +313,7 @@ h3 {
   background: var(--chip);
   color: #000;
   font-weight: 800;
-  font-size: 32em;
+  font-size: calc(32 * var(--u));
   line-height: 1.2;
   padding: 0.12em 0.5em;
   border-radius: 2em;
@@ -314,21 +322,21 @@ h3 {
   transform: translate(-50%, -50%) rotate(var(--r));
   z-index: 1;
 }
-/* Positions are the Figma chip centres (em = Figma px ÷ 32 for the chip's own font-size). */
+/* Positions are the Figma chip centres. */
 .chip-1 {
   --r: -15.02deg;
-  left: calc(82.5em / 32);
-  top: calc(172.6em / 32);
+  left: calc(82.5 * var(--u));
+  top: calc(172.6 * var(--u));
 }
 .chip-2 {
   --r: 7.32deg;
-  left: calc(314.4em / 32);
-  top: calc(244em / 32);
+  left: calc(314.4 * var(--u));
+  top: calc(244 * var(--u));
 }
 .chip-3 {
   --r: -25.45deg;
-  left: calc(555.9em / 32);
-  top: calc(331em / 32);
+  left: calc(555.9 * var(--u));
+  top: calc(331 * var(--u));
 }
 
 .deco {
@@ -336,24 +344,24 @@ h3 {
   z-index: 1;
 }
 .deco-dot {
-  left: 62.89em;
-  top: 38em;
-  width: 39em;
+  left: calc(62.89 * var(--u));
+  top: calc(38 * var(--u));
+  width: calc(39 * var(--u));
 }
 .deco-star {
-  left: 729.9em;
-  top: 428em;
-  width: 43.5em;
+  left: calc(729.9 * var(--u));
+  top: calc(428 * var(--u));
+  width: calc(43.5 * var(--u));
 }
 .deco-sparkle {
-  left: 688.9em;
+  left: calc(688.9 * var(--u));
   top: 0;
-  width: 48em;
+  width: calc(48 * var(--u));
 }
 .deco-asterisk {
-  left: 736.9em;
-  top: 375em;
-  width: 48em;
+  left: calc(736.9 * var(--u));
+  top: calc(375 * var(--u));
+  width: calc(48 * var(--u));
 }
 
 .hero-cta {
