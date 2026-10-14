@@ -52,6 +52,15 @@ export function Generator({ ended, toast }: Props) {
   const nameInput = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
+  // Fires once per visit, the first time both a photo and a name are in place.
+  const editorReadySent = useRef(false);
+  const hasName = name.trim() !== '';
+  useEffect(() => {
+    if (!photo || !hasName || editorReadySent.current) return;
+    editorReadySent.current = true;
+    track('editor_ready');
+  }, [photo, hasName]);
+
   // Any edit makes a previous export stale.
   useEffect(() => {
     setResult((prev) => {
