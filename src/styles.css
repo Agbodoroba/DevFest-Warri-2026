@@ -43,6 +43,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Stop the elastic overscroll (macOS trackpads, iOS Safari) past the footer.
+ * The page background is navy, so the bounce read as an endless footer.
+ */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 html,
 body {
   margin: 0;
