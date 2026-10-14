@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { initDebugPanel } from './debug';
 import '@fontsource-variable/google-sans-flex';
 import '@fontsource-variable/google-sans-code';
 import './styles.css';
@@ -25,3 +26,6 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+// `?debug` shows a layout diagnostics panel (for testing on real phones).
+window.addEventListener('load', initDebugPanel);
