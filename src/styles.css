@@ -1034,6 +1034,19 @@ input[type='range']::-moz-range-thumb {
   letter-spacing: 0.04em;
   opacity: 0.9;
 }
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* Keep the X handle's exact casing. */
+.footer .footer-credit {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.footer-credit a:hover {
+  color: var(--chip);
+}
 
 /* ---------- Unavailable ---------- */
 
@@ -1087,6 +1100,10 @@ input[type='range']::-moz-range-thumb {
   .footer-inner {
     padding: 0 40px;
     min-height: 103px;
+  }
+  .footer-meta {
+    align-items: flex-end;
+    text-align: right;
   }
   .hero {
     padding-top: 112px;

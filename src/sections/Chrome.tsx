@@ -57,9 +57,17 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <LogoLink />
-        <p>
-          © {EVENT.year} {EVENT.name}. {EVENT.hashtag}
-        </p>
+        <div className="footer-meta">
+          <p>
+            © {EVENT.year} {EVENT.name}. {EVENT.hashtag}
+          </p>
+          <p className="footer-credit">
+            Built by{' '}
+            <a href="https://x.com/emaliasia_" target="_blank" rel="noreferrer" aria-label="emaliasia_ on X (opens in a new tab)">
+              @emaliasia_
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
