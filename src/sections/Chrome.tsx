@@ -59,7 +59,7 @@ export function Footer() {
         <LogoLink />
         <div className="footer-meta">
           <p>
-            © {EVENT.year} {EVENT.name}. {EVENT.hashtag}
+            © {EVENT.year} {EVENT.name}
           </p>
           <p className="footer-credit">
             Built by{' '}
