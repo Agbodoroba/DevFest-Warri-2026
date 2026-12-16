@@ -209,7 +209,7 @@ export function Generator({ ended, toast }: Props) {
   const ready = Boolean(photo && name.trim());
 
   // After the event: a recap rather than a dead end (status pill, recap row,
-  // one way forward), with the badge artwork tagged "Past event".
+  // one way forward).
   if (ended) {
     return (
       <section className="generator ended" id="generator" aria-labelledby="gen-title">
@@ -255,12 +255,6 @@ export function Generator({ ended, toast }: Props) {
             </p>
           </div>
 
-          <figure className="ended-art">
-            <div className="ended-badge">
-              <TemplateCanvas photo={null} transform={DEFAULT_TRANSFORM} name="Thank you" label={`${EVENT.name} ${EVENT.year} attendee badge reading “Thank you”`} />
-              <span className="past-tag">Past event</span>
-            </div>
-          </figure>
         </div>
       </section>
     );
