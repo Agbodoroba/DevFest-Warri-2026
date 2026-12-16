@@ -16,7 +16,8 @@ export type AnalyticsEvent =
   | 'download'
   | 'download_error'
   | 'share_intent'
-  | 'invite_link_copied';
+  | 'invite_link_copied'
+  | 'ended_event_page_click';
 
 const startedAt = performance.now();
 

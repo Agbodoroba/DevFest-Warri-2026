@@ -50,3 +50,20 @@ export const IconMove = () => (
     <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20" />
   </svg>
 );
+export const IconCalendar = () => (
+  <svg {...base} width={16} height={16}>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M16 3v4M8 3v4M3 10h18" />
+  </svg>
+);
+export const IconPin = () => (
+  <svg {...base} width={16} height={16}>
+    <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" />
+    <circle cx="12" cy="9" r="2.5" />
+  </svg>
+);
+export const IconArrowOut = () => (
+  <svg {...base} width={16} height={16}>
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+);

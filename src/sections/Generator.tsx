@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TemplateCanvas } from '../components/TemplateCanvas';
-import { IconAlert, IconDownload, IconImage, IconLink, IconMove, IconReset, IconShare } from '../components/Icons';
+import {
+  IconAlert,
+  IconArrowOut,
+  IconCalendar,
+  IconDownload,
+  IconImage,
+  IconLink,
+  IconMove,
+  IconPin,
+  IconReset,
+  IconShare,
+} from '../components/Icons';
 import { track } from '../analytics';
 import { EVENT } from '../event';
 import { loadPhoto, MAX_FILE_MB, PhotoError, type LoadedPhoto } from '../photo';
@@ -197,14 +208,59 @@ export function Generator({ ended, toast }: Props) {
   const thumb = useMemo(() => photo?.source.toDataURL('image/jpeg', 0.6), [photo]);
   const ready = Boolean(photo && name.trim());
 
+  // After the event: a recap rather than a dead end (status pill, recap row,
+  // one way forward), with the badge artwork tagged "Past event".
   if (ended) {
     return (
-      <section className="generator" id="generator" aria-labelledby="gen-title">
-        <div className="gen-ended">
-          <h2 id="gen-title">
-            {EVENT.name} {EVENT.year} has ended
-          </h2>
-          <p>Thanks to everyone who came! The generator is closed so no one shares an out-of-date announcement.</p>
+      <section className="generator ended" id="generator" aria-labelledby="gen-title">
+        <div className="ended-grid">
+          <div className="ended-copy">
+            <span className="status-pill">
+              <span className="status-dot" aria-hidden />
+              Event ended
+            </span>
+            <h2 id="gen-title" className="ended-title">
+              That’s a wrap on {EVENT.name} {EVENT.year}
+            </h2>
+            <p className="ended-lede">
+              Thank you to everyone who came, shared a badge and made it a day to remember. The DP generator is now closed.
+            </p>
+
+            <dl className="ended-recap">
+              <div>
+                <dt>
+                  <IconCalendar /> Date
+                </dt>
+                <dd>{EVENT.dateLabel}</dd>
+              </div>
+              <div>
+                <dt>
+                  <IconPin /> Venue
+                </dt>
+                <dd>{EVENT.venue}</dd>
+              </div>
+            </dl>
+
+            <a
+              className="btn ended-cta"
+              href={EVENT.rsvpUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => track('ended_event_page_click')}
+            >
+              View the event page <IconArrowOut />
+            </a>
+            <p className="ended-note">
+              Already made your badge? Keep sharing it with <strong>{EVENT.hashtag}</strong>.
+            </p>
+          </div>
+
+          <figure className="ended-art">
+            <div className="ended-badge">
+              <TemplateCanvas photo={null} transform={DEFAULT_TRANSFORM} name="Thank you" label={`${EVENT.name} ${EVENT.year} attendee badge reading “Thank you”`} />
+              <span className="past-tag">Past event</span>
+            </div>
+          </figure>
         </div>
       </section>
     );
