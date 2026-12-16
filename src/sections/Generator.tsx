@@ -250,9 +250,6 @@ export function Generator({ ended, toast }: Props) {
             >
               View the event page <IconArrowOut />
             </a>
-            <p className="ended-note">
-              Already made your badge? Keep sharing it with <strong>{EVENT.hashtag}</strong>.
-            </p>
           </div>
 
         </div>
